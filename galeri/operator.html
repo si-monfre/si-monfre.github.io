@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Operator Monfre">
+<meta name="theme-color" content="#3E2A1E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Operator Galeri Live</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="monfre.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#F6F2EE;color:#2A1E16;font-family:Inter,system-ui,sans-serif}
+header{background:#3E2A1E;color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header .t{font-size:16px;font-weight:700}header .s{font-size:12px;color:#E4D3C3;margin-top:2px}
+header a{color:#fff;font-size:13px;font-weight:600;border:1px solid #8B6A52;border-radius:8px;padding:8px 10px;text-decoration:none;white-space:nowrap}
+.wrap{max-width:720px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+h2{margin:0;font-size:15px}
+label{font-size:13px;font-weight:600}
+input[type=text],input[type=password],input[type=date],input[type=number]{height:46px;border-radius:10px;border:1px solid #D6C8BA;padding:0 12px;font:400 15px Inter,sans-serif;width:100%;background:#fff;color:#2A1E16}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+button,.btn{height:46px;border-radius:10px;border:1px solid #D6C8BA;background:#fff;color:#3E2A1E;font:600 14px Inter,sans-serif;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.pri{background:#3E2A1E;color:#fff;border-color:#3E2A1E}
+.ok{background:#2F6B3F;color:#fff;border-color:#2F6B3F}
+.no{color:#A33A2A}
+button:disabled{opacity:.5}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:#F6F2EE;border-radius:10px;padding:10px}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:#6B5A4C}
+.aktif{font-size:15px;font-weight:700}
+.muted{font-size:12px;color:#6B5A4C}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.thumbs img{width:100%;height:64px;object-fit:cover;border-radius:8px;background:#E4DAD0}
+.proj{border:1px solid #E4DAD0;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.proj.on{border:2px solid #3E2A1E}
+.tag{display:inline-block;font-size:11px;font-weight:700;background:#2F6B3F;color:#fff;border-radius:6px;padding:2px 8px;margin-left:6px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}.acts>*{flex:1 1 auto;height:42px;font-size:13px}
+.set{background:#F6F2EE;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fbox{background:#fff;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.fbox .pv{width:100%;height:96px;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:6px}
+.fbox .pv img{max-width:100%;max-height:96px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;font-size:14px}
+.req{display:flex;gap:10px;align-items:center;border:1px solid #E4DAD0;border-radius:10px;padding:8px}
+.req img{width:52px;height:70px;object-fit:cover;border-radius:6px;background:#E4DAD0;flex-shrink:0}
+.req .x{flex:1;min-width:0}.req .x b{font-size:14px;display:block}
+.req .b{display:flex;gap:6px;flex-shrink:0}.req .b button{height:42px;font-size:13px;padding:0 10px}
+.err{color:#A33A2A;font-size:13px;min-height:16px}
+.modal{position:fixed;inset:0;background:rgba(20,14,10,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.box{background:#fff;border-radius:16px;padding:20px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+#qr{padding:10px;background:#fff}
+.link{font-size:12px;color:#6B5A4C;word-break:break-all}
+</style>
+</head>
+<body>
+<header><div><div class="t">Galeri Live · Operator</div><div class="s">SuperApp Monfre Studio</div></div><a href="cetak.html">Halaman cetak</a></header>
+
+<div class="wrap" id="loginView">
+  <div class="card">
+    <h2>Masuk</h2>
+    <label for="pin">PIN operator</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password">
+    <label class="chk"><input type="checkbox" id="ingat" checked> Ingat di HP ini</label>
+    <button class="pri" id="btnLogin" type="button">Masuk</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+</div>
+
+<div class="wrap" id="appView" hidden>
+  <div class="card">
+    <div class="muted">Project aktif (foto baru masuk ke sini)</div>
+    <div class="aktif" id="aktifNama">-</div>
+    <div class="stats">
+      <div class="stat"><b id="sFoto">0</b><span>foto di galeri</span></div>
+      <div class="stat"><b id="sTunggu">0</b><span>di folder masuk</span></div>
+      <div class="stat"><b id="sAkhir">-</b><span>foto terakhir masuk</span></div>
+    </div>
+    <div class="muted">Upload terakhir</div>
+    <div class="thumbs" id="terbaru"></div>
+    <div class="row">
+      <button type="button" id="btnProses">Proses foto sekarang</button>
+      <button type="button" class="pri" id="btnQrAktif">QR project aktif</button>
+    </div>
+    <div class="err" id="appErr"></div>
+  </div>
+
+  <div class="card" id="antreanCard" hidden>
+    <h2 id="antreanJudul">Permintaan cetak menunggu</h2>
+    <div id="antrean" style="display:flex;flex-direction:column;gap:8px"></div>
+    <a class="btn pri" href="cetak.html">Buka halaman cetak (laptop)</a>
+  </div>
+
+  <div class="card">
+    <h2>Project baru</h2>
+    <label for="fNama">Nama (contoh: Andi &amp; Sinta)</label>
+    <input id="fNama" type="text">
+    <div class="row">
+      <div><label for="fTgl">Tanggal</label><input id="fTgl" type="date"></div>
+      <div><label for="fLok">Lokasi</label><input id="fLok" type="text" placeholder="Lamongan"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="fCetak"> Event photobooth (ada cetak)</label>
+    <label class="chk"><input type="checkbox" id="fAktif" checked> Langsung jadikan project aktif</label>
+    <button type="button" class="pri" id="btnBuat">Buat project</button>
+  </div>
+
+  <div class="card">
+    <h2>Daftar project</h2>
+    <div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
+    <button type="button" id="btnKeluar">Keluar</button>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="qrNama">
+  <div class="box">
+    <div style="font-size:16px;font-weight:700" id="qrNama"></div>
+    <div id="qr"></div>
+    <div class="link" id="qrLink"></div>
+    <div class="row" style="width:100%">
+      <button type="button" class="pri" id="btnUnduhQr">Unduh QR</button>
+      <button type="button" id="btnSalin">Salin link</button>
+    </div>
+    <button type="button" id="btnTutup" style="width:100%">Tutup</button>
+  </div>
+</div>
+
+<input type="file" id="fileFrame" accept="image/png" hidden>
+
+<script>
+(function () {
+  var M = window.Monfre, C = M.C;
+  var PIN = '', projects = [], statusTimer = null, qrCur = null, openSet = null, frameTarget = null, aktifSlug = '';
+  var $ = function (id) { return document.getElementById(id); };
+  function api(action, data) { return M.post(Object.assign({ action: action, pin: PIN }, data || {})); }
+  function galeriUrl(slug) {
+    var base = C.GALERI_URL || new URL('index.html', location.href).href;
+    return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'p=' + encodeURIComponent(slug);
+  }
+  function err(m) { $('appErr').textContent = m || ''; }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+  function btn(txt, cls, fn) { var b = el('button', cls, txt); b.type = 'button'; b.onclick = fn; return b; }
+
+  function login(pin, silent) {
+    PIN = pin; $('btnLogin').disabled = true;
+    api('login').then(function (r) {
+      $('btnLogin').disabled = false;
+      if (!r.ok) { if (!silent) $('loginErr').textContent = r.error || 'Gagal masuk'; M.store('monfre_pin', null); return; }
+      if ($('ingat').checked) M.store('monfre_pin', pin);
+      $('loginView').hidden = true; $('appView').hidden = false;
+      refreshList(); refreshStatus();
+    }).catch(function () { $('btnLogin').disabled = false; $('loginErr').textContent = 'Tidak bisa terhubung. Cek internet dan API_URL.'; });
+  }
+
+  function refreshStatus() {
+    clearTimeout(statusTimer);
+    api('status').then(function (r) {
+      if (!r.ok) return err(r.error);
+      err('');
+      aktifSlug = r.aktif;
+      $('aktifNama').textContent = r.proj ? r.proj.nama : 'Belum ada project aktif';
+      $('sFoto').textContent = r.jumlahFoto; $('sTunggu').textContent = r.menunggu; $('sAkhir').textContent = M.jam(r.terakhirMasuk);
+      var t = $('terbaru'); t.innerHTML = '';
+      r.terbaru.forEach(function (id) { var im = new Image(); im.alt = ''; M.setImg(im, id, 200); t.appendChild(im); });
+      if (!r.terbaru.length) t.appendChild(el('div', 'muted', 'Belum ada foto.'));
+      if (r.proj && r.proj.cetakAktif) return refreshAntrean(r.proj); else $('antreanCard').hidden = true;
+    }).catch(function () { err('Koneksi terputus, mencoba lagi...'); })
+      .then(function () { statusTimer = setTimeout(refreshStatus, 10000); });
+  }
+
+  function refreshAntrean(proj) {
+    return api('listPrints', { slug: proj.slug }).then(function (r) {
+      if (!r.ok) return;
+      var tunggu = r.prints.filter(function (x) { return x.status === 'menunggu'; });
+      var siap = r.prints.filter(function (x) { return x.status === 'disetujui'; }).length;
+      $('antreanCard').hidden = false;
+      $('antreanJudul').textContent = 'Permintaan cetak menunggu (' + tunggu.length + ')' + (siap ? ' · ' + siap + ' siap dicetak' : '');
+      var box = $('antrean'); box.innerHTML = '';
+      if (!tunggu.length) box.appendChild(el('div', 'muted', proj.modeAuto ? 'Mode otomatis aktif: permintaan langsung disetujui.' : 'Tidak ada permintaan baru.'));
+      tunggu.slice().reverse().forEach(function (c) {
+        var d = el('div', 'req');
+        var im = new Image(); im.alt = ''; M.setImg(im, c.fileIds[0], 200);
+        var x = el('div', 'x'); x.appendChild(el('b', '', c.nama));
+        x.appendChild(el('div', 'muted', (c.ukuran === 'strip' ? 'Strip 2x6' : '4R' + (c.pakaiFrame ? ' + frame' : '')) + ' · ' + M.jam(c.waktu) +
+          ' · tamu ' + c.pakaiTamu + (proj.batasTamu ? '/' + proj.batasTamu : '')));
+        var b = el('div', 'b');
+        b.appendChild(btn('Tolak', 'no', function () { decide(c.id, 'ditolak'); }));
+        b.appendChild(btn('Setujui', 'ok', function () { decide(c.id, 'disetujui'); }));
+        d.appendChild(im); d.appendChild(x); d.appendChild(b); box.appendChild(d);
+      });
+    });
+  }
+  function decide(id, status) { api('decidePrint', { id: id, status: status }).then(function (r) { if (!r.ok) err(r.error); refreshStatus(); }); }
+
+  function refreshList(list) {
+    if (list) { projects = list; return draw(); }
+    api('listProjects').then(function (r) { if (r.ok) { projects = r.projects; draw(); } else err(r.error); });
+  }
+
+  function draw() {
+    var box = $('list'); box.innerHTML = '';
+    var tampil = projects.filter(function (p) { return p.status !== 'arsip'; });
+    if (!tampil.length) { box.appendChild(el('div', 'muted', 'Belum ada project.')); return; }
+    tampil.forEach(function (p) {
+      var d = el('div', 'proj' + (p.aktif ? ' on' : ''));
+      var t = el('div', '', p.nama); t.style.fontWeight = '700';
+      if (p.aktif) t.appendChild(el('span', 'tag', 'AKTIF'));
+      var info = [p.tanggal, p.lokasi, p.jumlahFoto + ' foto', p.cetakAktif ? 'cetak aktif' : 'QR saja'];
+      if (p.frameL || p.frameP) info.push('ada frame');
+      if (p.antreanCetak) info.push(p.antreanCetak + ' antrean cetak');
+      var a = el('div', 'acts');
+      if (!p.aktif) a.appendChild(btn('Jadikan aktif', 'ok', function () { setActive(p.slug); }));
+      else a.appendChild(btn('Berhenti (nonaktif)', '', function () { setActive(''); }));
+      a.appendChild(btn('QR', 'pri', function () { showQr(p); }));
+      a.appendChild(btn(openSet === p.slug ? 'Tutup atur' : 'Atur frame & cetak', '', function () { openSet = openSet === p.slug ? null : p.slug; draw(); }));
+      var o = el('a', 'btn', 'Buka galeri'); o.href = galeriUrl(p.slug); o.target = '_blank'; o.rel = 'noopener'; a.appendChild(o);
+      d.appendChild(t); d.appendChild(el('div', 'muted', info.filter(Boolean).join(' · '))); d.appendChild(a);
+      if (openSet === p.slug) d.appendChild(settings(p));
+      box.appendChild(d);
+    });
+  }
+
+  function settings(p) {
+    var s = el('div', 'set');
+    s.appendChild(el('b', '', 'Frame digital (PNG transparan)'));
+    s.appendChild(el('div', 'muted', 'Ukuran disarankan: landscape 1800 x 1200 px, portrait 1200 x 1800 px (sama dengan 4R). Maksimal 8 MB.'));
+    var frm = el('div', 'frm');
+    [['L', 'Landscape'], ['P', 'Portrait']].forEach(function (k) {
+      var f = el('div', 'fbox'); f.appendChild(el('b', '', k[1]));
+      var pv = el('div', 'pv'); f.appendChild(pv);
+      if (p['frame' + k[0]]) {
+        pv.textContent = 'Memuat...';
+        M.loadFrames(p.slug, (p.frameL || '') + '|' + (p.frameP || '')).then(function (fr) {
+          pv.innerHTML = ''; if (fr.kecil[k[0]]) { var im = new Image(); im.alt = 'Frame ' + k[1]; im.src = fr.kecil[k[0]]; pv.appendChild(im); }
+        });
+      } else pv.appendChild(el('span', 'muted', 'Belum ada'));
+      f.appendChild(btn(p['frame' + k[0]] ? 'Ganti' : 'Upload', 'pri', function () { frameTarget = { slug: p.slug, orient: k[0] }; $('fileFrame').value = ''; $('fileFrame').click(); }));
+      if (p['frame' + k[0]]) f.appendChild(btn('Hapus', 'no', function () {
+        if (!confirm('Hapus frame ' + k[1] + '?')) return;
+        api('removeFrame', { slug: p.slug, orient: k[0] }).then(function (r) { if (r.ok) refreshList(r.projects); else err(r.error); });
+      }));
+      frm.appendChild(f);
+    });
+    s.appendChild(frm);
+
+    s.appendChild(el('b', '', 'Pengaturan cetak'));
+    var cA = el('label', 'chk'); var iA = el('input'); iA.type = 'checkbox'; iA.checked = p.cetakAktif; cA.appendChild(iA); cA.appendChild(document.createTextNode(' Tamu boleh minta cetak'));
+    var cM = el('label', 'chk'); var iM = el('input'); iM.type = 'checkbox'; iM.checked = p.modeAuto; cM.appendChild(iM); cM.appendChild(document.createTextNode(' Mode otomatis (tanpa persetujuan operator)'));
+    var r = el('div', 'row');
+    var w1 = el('div'); var l1 = el('label', '', 'Batas per tamu (0 = bebas)'); var n1 = el('input'); n1.type = 'number'; n1.min = '0'; n1.value = p.batasTamu; n1.id = 'bt-' + p.slug; l1.htmlFor = n1.id; w1.appendChild(l1); w1.appendChild(n1);
+    var w2 = el('div'); var l2 = el('label', '', 'Kuota paket total (0 = bebas)'); var n2 = el('input'); n2.type = 'number'; n2.min = '0'; n2.value = p.kuotaPaket; n2.id = 'kp-' + p.slug; l2.htmlFor = n2.id; w2.appendChild(l2); w2.appendChild(n2);
+    r.appendChild(w1); r.appendChild(w2);
+    s.appendChild(cA); s.appendChild(cM); s.appendChild(r);
+    var save = btn('Simpan pengaturan', 'pri', function () {
+      save.disabled = true;
+      api('saveSettings', { slug: p.slug, cetakAktif: iA.checked, modeAuto: iM.checked, batasTamu: n1.value, kuotaPaket: n2.value })
+        .then(function (r) { if (r.ok) { refreshList(r.projects); refreshStatus(); } else err(r.error); })
+        .then(function () { save.disabled = false; });
+    });
+    s.appendChild(save);
+    var arsip = btn('Arsipkan project', 'no', function () {
+      if (!confirm('Arsipkan "' + p.nama + '"? Galeri tamu akan ditutup, foto tetap aman di Drive.')) return;
+      api('updateProject', { slug: p.slug, status: 'arsip' }).then(function (r) { if (r.ok) { openSet = null; refreshList(r.projects); refreshStatus(); } else err(r.error); });
+    });
+    s.appendChild(arsip);
+    return s;
+  }
+
+  $('fileFrame').onchange = function () {
+    var f = this.files[0]; if (!f || !frameTarget) return;
+    if (f.type !== 'image/png') return err('Frame harus file PNG.');
+    if (f.size > 8 * 1024 * 1024) return err('Ukuran frame lebih dari 8 MB.');
+    var rd = new FileReader();
+    rd.onload = function () {
+      M.imageFrom(rd.result).then(function (im) {
+        var land = im.naturalWidth >= im.naturalHeight;
+        if ((frameTarget.orient === 'L') !== land && !confirm('Orientasi file ini tidak cocok dengan slot ' + (frameTarget.orient === 'L' ? 'landscape' : 'portrait') + '. Tetap upload?')) return;
+        var ratio = Math.max(im.naturalWidth, im.naturalHeight) / Math.min(im.naturalWidth, im.naturalHeight);
+        if (Math.abs(ratio - 1.5) > 0.06 && !confirm('Perbandingan frame bukan 3:2 seperti foto D7200, frame akan sedikit tertarik. Tetap upload?')) return;
+        err('Mengupload frame...');
+        api('uploadFrame', { slug: frameTarget.slug, orient: frameTarget.orient, data: rd.result })
+          .then(function (r) { if (r.ok) { err(''); refreshList(r.projects); } else err(r.error); })
+          .catch(function () { err('Upload frame gagal. Coba lagi.'); });
+      });
+    };
+    rd.readAsDataURL(f);
+  };
+
+  function setActive(slug) { api('setActive', { slug: slug }).then(function (r) { if (r.ok) { refreshList(r.projects); refreshStatus(); } else err(r.error); }); }
+
+  function showQr(p) {
+    qrCur = p; var url = galeriUrl(p.slug);
+    $('qrNama').textContent = p.nama; $('qrLink').textContent = url; $('qr').innerHTML = '';
+    new QRCode($('qr'), { text: url, width: 240, height: 240, correctLevel: QRCode.CorrectLevel.M });
+    $('modal').classList.add('on');
+  }
+  $('btnUnduhQr').onclick = function () {
+    var src = $('qr').querySelector('canvas'); if (!src || !qrCur) return;
+    var W = 1200, H = 1500, c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#1C1A17'; x.textAlign = 'center';
+    x.font = '700 44px Inter, sans-serif'; x.fillText('M O N F R É', W / 2, 130);
+    x.font = '600 64px Georgia, serif'; x.fillText(qrCur.nama, W / 2, 260);
+    x.imageSmoothingEnabled = false; x.drawImage(src, 200, 340, 800, 800);
+    x.font = '500 40px Inter, sans-serif'; x.fillText('Scan untuk lihat & download foto', W / 2, 1250);
+    x.fillStyle = '#6B6259'; x.font = '400 30px Inter, sans-serif'; x.fillText('www.monfrestudio.com', W / 2, 1320);
+    var a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'QR-' + qrCur.slug + '.png'; a.click();
+  };
+  $('btnSalin').onclick = function () {
+    var t = $('qrLink').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $('btnSalin').textContent = 'Tersalin'; setTimeout(function () { $('btnSalin').textContent = 'Salin link'; }, 1500); })
+      .catch(function () { prompt('Salin link ini:', t); });
+  };
+  $('btnTutup').onclick = function () { $('modal').classList.remove('on'); };
+  $('btnQrAktif').onclick = function () { var p = projects.find(function (x) { return x.aktif; }); if (p) showQr(p); else err('Belum ada project aktif.'); };
+  $('btnProses').onclick = function () {
+    var b = $('btnProses'); b.disabled = true; b.textContent = 'Memproses...';
+    api('processNow').then(function () { refreshStatus(); refreshList(); }).catch(function () {})
+      .then(function () { b.disabled = false; b.textContent = 'Proses foto sekarang'; });
+  };
+  $('btnBuat').onclick = function () {
+    var nama = $('fNama').value.trim(); if (!nama) return err('Nama project wajib diisi.');
+    var tgl = $('fTgl').value, tglTampil = '';
+    if (tgl) tglTampil = new Date(tgl + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    var b = $('btnBuat'); b.disabled = true;
+    api('createProject', { nama: nama, tanggal: tglTampil, lokasi: $('fLok').value.trim(), jadikanAktif: $('fAktif').checked, cetakAktif: $('fCetak').checked })
+      .then(function (r) {
+        b.disabled = false; if (!r.ok) return err(r.error);
+        $('fNama').value = ''; $('fTgl').value = ''; $('fLok').value = ''; $('fCetak').checked = false;
+        openSet = r.slug; refreshList(r.projects); refreshStatus();
+        var p = r.projects.find(function (x) { return x.slug === r.slug; }); if (p) showQr(p);
+      }).catch(function () { b.disabled = false; err('Gagal membuat project.'); });
+  };
+  $('btnLogin').onclick = function () { $('loginErr').textContent = ''; login($('pin').value.trim()); };
+  $('pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnLogin').click(); });
+  $('btnKeluar').onclick = function () { M.store('monfre_pin', null); location.reload(); };
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && PIN && !$('appView').hidden) refreshStatus(); });
+
+  if (!M.apiReady()) { $('loginErr').textContent = 'API_URL di config.js belum diisi.'; return; }
+  var saved = M.load('monfre_pin'); if (saved) login(saved, true);
+})();
+</script>
+</body>
+</html>

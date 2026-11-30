@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3E2A1E">
+<link rel="icon" href="icon-192.png">
+<title>Antrean Cetak · Galeri Live Monfre</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="monfre.js"></script>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#F6F2EE;color:#2A1E16;font-family:Inter,system-ui,sans-serif}
+.shell{display:flex;flex-wrap:wrap;min-height:100vh}
+nav{flex:1 1 240px;max-width:280px;background:#3E2A1E;color:#fff;padding:22px 18px;display:flex;flex-direction:column;gap:16px}
+nav .t{font-size:16px;font-weight:700}nav .s{font-size:12px;color:#E4D3C3}
+nav>label{font-size:11px;letter-spacing:1px;color:#E4D3C3}
+nav select{height:44px;border-radius:10px;border:0;padding:0 10px;font:600 14px Inter,sans-serif;color:#2A1E16;width:100%}
+nav a{color:#fff;font-size:13px}
+.side-set{background:#5A3E2C;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.side-set .chk{display:flex;gap:8px;align-items:center}
+main{flex:999 1 560px;min-width:0;padding:24px 28px;display:flex;flex-direction:column;gap:18px}
+h1{margin:0;font-size:26px}
+.muted{font-size:12px;color:#6B5A4C}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#fff;border:1px solid #E4DAD0;border-radius:10px;padding:8px 12px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:#fff;border-radius:12px;padding:14px}.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:#6B5A4C}
+.cols{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.left{flex:3 1 460px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.right{flex:2 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px;position:sticky;top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+button{height:44px;border-radius:10px;border:1px solid #D6C8BA;background:#fff;color:#3E2A1E;font:600 13px Inter,sans-serif;padding:0 14px;cursor:pointer}
+button.on,.pri{background:#3E2A1E;color:#fff;border-color:#3E2A1E}
+.ok{background:#2F6B3F;color:#fff;border-color:#2F6B3F}
+.no{color:#A33A2A}
+button:disabled{opacity:.5}
+.item{background:#fff;border-radius:12px;padding:12px;display:flex;gap:14px;align-items:center;border:1px solid #E4DAD0;cursor:pointer}
+.item.sel{border:2px solid #3E2A1E}
+.item img{width:60px;height:80px;object-fit:cover;border-radius:4px;background:#E4DAD0;flex-shrink:0}
+.item .x{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.item .x b{font-size:14px}
+.item .a{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.card{background:#fff;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.pv{background:#F6F2EE;border-radius:8px;min-height:260px;display:flex;align-items:center;justify-content:center;padding:10px}
+.pv canvas{max-width:100%;max-height:420px;box-shadow:0 0 0 1px #D6C8BA}
+.err{color:#A33A2A;font-size:13px;min-height:16px}
+.login{max-width:360px;margin:80px auto;background:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.login input{height:46px;border-radius:10px;border:1px solid #D6C8BA;padding:0 12px;font:400 15px Inter,sans-serif}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.right{position:static}}
+</style>
+</head>
+<body>
+<div class="login" id="loginView">
+  <h2 style="margin:0">Antrean Cetak</h2>
+  <label for="pin" style="font-size:13px;font-weight:600">PIN operator</label>
+  <input id="pin" type="password" autocomplete="current-password">
+  <button class="pri" id="btnLogin" type="button">Masuk</button>
+  <div class="err" id="loginErr"></div>
+</div>
+
+<div class="shell" id="appView" hidden>
+  <nav aria-label="Pengaturan">
+    <div><div class="t">Galeri Live</div><div class="s">SuperApp Monfre Studio</div></div>
+    <label for="selProj">PROJECT</label>
+    <select id="selProj"></select>
+    <div class="side-set">
+      <b>Cetak otomatis di laptop ini</b>
+      <label class="chk"><input type="checkbox" id="auto"> Cetak otomatis yang sudah disetujui</label>
+      <label class="chk"><input type="checkbox" id="auto4R" checked> Ukuran 4R</label>
+      <label class="chk"><input type="checkbox" id="autoStrip"> Ukuran strip</label>
+      <div style="font-size:11px;color:#E4D3C3;line-height:1.5">Tanpa dialog print hanya bila Chrome dibuka dengan --kiosk-printing (lihat panduan). Halaman ini harus tetap terbuka.</div>
+    </div>
+    <a href="operator.html">Panel operator</a>
+  </nav>
+  <main>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end">
+      <div><div class="muted" id="sub">-</div><h1>Antrean Cetak</h1></div>
+      <div class="pills"><div class="pill" id="pMode">-</div><div class="pill" id="pBatas">-</div></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="nTunggu" style="color:#9A5B12">0</b><span>menunggu persetujuan</span></div>
+      <div class="stat"><b id="nSiap" style="color:#2F6B3F">0</b><span>siap dicetak</span></div>
+      <div class="stat"><b id="nCetak">0</b><span>sudah dicetak</span></div>
+      <div class="stat"><b id="nKuota">0</b><span>kuota paket terpakai</span></div>
+    </div>
+    <div class="err" id="appErr"></div>
+    <div class="cols">
+      <section class="left">
+        <div class="tabs" id="tabs">
+          <button type="button" data-t="menunggu" class="on">Menunggu</button>
+          <button type="button" data-t="disetujui">Siap cetak</button>
+          <button type="button" data-t="dicetak">Dicetak</button>
+          <button type="button" data-t="ditolak">Ditolak</button>
+        </div>
+        <div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
+      </section>
+      <aside class="right">
+        <div class="card">
+          <b id="pvTitle">Preview cetak</b>
+          <div class="pv" id="pv"><span class="muted">Pilih permintaan untuk melihat preview</span></div>
+          <div class="muted" id="pvNote"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap" id="pvActs"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var M = window.Monfre;
+  var $ = function (id) { return document.getElementById(id); };
+  var PIN = '', projects = [], slug = '', proj = null, frames = null, prints = [], tab = 'menunggu', sel = null, timer = null, busy = false;
+  function api(a, d) { return M.post(Object.assign({ action: a, pin: PIN }, d || {})); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+  function btn(t, c, f) { var b = el('button', c, t); b.type = 'button'; b.onclick = function (ev) { ev.stopPropagation(); f(); }; return b; }
+  function err(m) { $('appErr').textContent = m || ''; }
+  function ukuranTxt(c) { return c.ukuran === 'strip' ? 'Strip 2x6 (3 foto)' : '4R' + (c.pakaiFrame ? ' + frame' : ''); }
+
+  function login(pin, silent) {
+    PIN = pin;
+    api('login').then(function (r) {
+      if (!r.ok) { if (!silent) $('loginErr').textContent = r.error; M.store('monfre_pin', null); return; }
+      M.store('monfre_pin', pin);
+      $('loginView').hidden = true; $('appView').hidden = false;
+      loadProjects();
+    }).catch(function () { $('loginErr').textContent = 'Tidak bisa terhubung.'; });
+  }
+
+  function loadProjects() {
+    api('listProjects').then(function (r) {
+      if (!r.ok) return err(r.error);
+      projects = r.projects.filter(function (p) { return p.status !== 'arsip'; });
+      var s = $('selProj'); s.innerHTML = '';
+      projects.forEach(function (p) { var o = el('option', '', p.nama + (p.aktif ? ' (aktif)' : '')); o.value = p.slug; s.appendChild(o); });
+      var pick = M.load('monfre_cetak_slug');
+      var act = projects.find(function (p) { return p.aktif; });
+      slug = (projects.find(function (p) { return p.slug === pick; }) || act || projects[0] || {}).slug || '';
+      s.value = slug;
+      refresh();
+    });
+  }
+  $('selProj').onchange = function () { slug = this.value; M.store('monfre_cetak_slug', slug); sel = null; frames = null; refresh(); };
+
+  function refresh() {
+    clearTimeout(timer);
+    if (!slug) { $('list').innerHTML = '<div class="muted">Belum ada project.</div>'; return; }
+    api('listPrints', { slug: slug }).then(function (r) {
+      if (!r.ok) return err(r.error);
+      err('');
+      var verLama = proj ? (proj.frameL + '|' + proj.frameP) : null;
+      proj = r.project; prints = r.prints;
+      var ver = proj.frameL + '|' + proj.frameP;
+      if (!frames || ver !== verLama) frames = M.loadFrames(slug, ver);
+      $('sub').textContent = proj.nama + (proj.tanggal ? ' · ' + proj.tanggal : '');
+      $('pMode').textContent = proj.cetakAktif ? (proj.modeAuto ? 'Mode otomatis (tanpa persetujuan)' : 'Mode persetujuan operator') : 'Cetak tamu dimatikan';
+      $('pBatas').textContent = 'Batas per tamu: ' + (proj.batasTamu || 'bebas');
+      var n = function (s) { return prints.filter(function (c) { return c.status === s; }).length; };
+      $('nTunggu').textContent = n('menunggu'); $('nSiap').textContent = n('disetujui'); $('nCetak').textContent = n('dicetak');
+      $('nKuota').textContent = r.total + (proj.kuotaPaket ? ' / ' + proj.kuotaPaket : '');
+      draw();
+      autoRun();
+    }).catch(function () { err('Koneksi terputus, mencoba lagi...'); })
+      .then(function () { timer = setTimeout(refresh, 8000); });
+  }
+
+  Array.prototype.forEach.call($('tabs').children, function (b) {
+    b.onclick = function () { tab = b.dataset.t; Array.prototype.forEach.call($('tabs').children, function (x) { x.classList.toggle('on', x === b); }); draw(); };
+  });
+
+  function draw() {
+    var box = $('list'); box.innerHTML = '';
+    var list = prints.filter(function (c) { return c.status === tab; });
+    if (tab === 'menunggu' || tab === 'disetujui') list = list.slice().reverse();
+    if (!list.length) { box.appendChild(el('div', 'muted', 'Tidak ada data.')); return; }
+    list.forEach(function (c) {
+      var d = el('div', 'item' + (sel && sel.id === c.id ? ' sel' : ''));
+      var im = new Image(); im.alt = ''; M.setImg(im, c.fileIds[0], 200);
+      var x = el('div', 'x');
+      x.appendChild(el('b', '', c.nama));
+      x.appendChild(el('div', 'muted', 'Foto ' + M.jam(c.waktu) + ' · ' + ukuranTxt(c)));
+      var q = el('div', 'muted', 'Kuota tamu: ' + c.pakaiTamu + (proj.batasTamu ? ' dari ' + proj.batasTamu : '') + ' terpakai');
+      q.style.color = proj.batasTamu && c.pakaiTamu >= proj.batasTamu ? '#A33A2A' : '#2F6B3F'; q.style.fontWeight = '600';
+      x.appendChild(q);
+      var a = el('div', 'a');
+      actions(c).forEach(function (b) { a.appendChild(b); });
+      d.appendChild(im); d.appendChild(x); d.appendChild(a);
+      d.onclick = function () { preview(c); };
+      box.appendChild(d);
+    });
+  }
+
+  function actions(c) {
+    var out = [];
+    if (c.status === 'menunggu') {
+      out.push(btn('Tolak', 'no', function () { setStatus(c, 'ditolak'); }));
+      out.push(btn('Setujui & Cetak', 'ok', function () { setStatus(c, 'disetujui').then(function () { cetak(c); }); }));
+    } else if (c.status === 'disetujui') {
+      out.push(btn('Tolak', 'no', function () { setStatus(c, 'ditolak'); }));
+      out.push(btn('Cetak', 'ok', function () { cetak(c); }));
+    } else if (c.status === 'dicetak') {
+      out.push(btn('Cetak ulang', '', function () { cetak(c, true); }));
+    } else {
+      out.push(btn('Kembalikan', '', function () { setStatus(c, 'menunggu'); }));
+    }
+    return out;
+  }
+
+  function setStatus(c, s) {
+    return api('decidePrint', { id: c.id, status: s }).then(function (r) { if (!r.ok) throw new Error(r.error); c.status = s; draw(); })
+      .catch(function (e) { err(e.message); }).then(function () { refresh(); });
+  }
+
+  function buat(c) {
+    return frames.then(function (fr) { return M.buildSheet(slug, c, proj, fr); });
+  }
+
+  function preview(c) {
+    sel = c; draw();
+    $('pvTitle').textContent = 'Preview cetak · ' + c.nama;
+    $('pv').innerHTML = '<span class="muted">Menyiapkan foto resolusi penuh...</span>';
+    $('pvNote').textContent = ukuranTxt(c) + (c.ukuran === 'strip' ? ' · 2 strip identik dalam 1 lembar 4R, dipotong printer DNP' : '');
+    var a = $('pvActs'); a.innerHTML = ''; actions(c).forEach(function (b) { a.appendChild(b); });
+    buat(c).then(function (sheet) {
+      if (sel !== c) return;
+      $('pv').innerHTML = ''; $('pv').appendChild(sheet.canvas);
+    }).catch(function () { $('pv').innerHTML = '<span class="muted">Gagal memuat foto.</span>'; });
+  }
+
+  function cetak(c, ulang) {
+    if (busy) return Promise.resolve();
+    busy = true; err('Menyiapkan cetak ' + c.nama + '...');
+    return buat(c).then(function (sheet) { return M.printSheet(sheet); })
+      .then(function () { return ulang ? null : api('markPrinted', { id: c.id }); })
+      .then(function () { err(''); })
+      .catch(function () { err('Gagal menyiapkan cetak. Coba lagi.'); })
+      .then(function () { busy = false; refresh(); });
+  }
+
+  function autoRun() {
+    if (!$('auto').checked || busy) return;
+    var siap = prints.filter(function (c) {
+      return c.status === 'disetujui' && ((c.ukuran === 'strip' && $('autoStrip').checked) || (c.ukuran !== 'strip' && $('auto4R').checked));
+    }).sort(function (a, b) { return a.waktu - b.waktu; });
+    if (siap.length) cetak(siap[0]);
+  }
+  ['auto', 'auto4R', 'autoStrip'].forEach(function (id) {
+    var v = M.load('monfre_' + id); if (v !== null) $(id).checked = v === '1';
+    $(id).onchange = function () { M.store('monfre_' + id, this.checked ? '1' : '0'); autoRun(); };
+  });
+
+  $('btnLogin').onclick = function () { login($('pin').value.trim()); };
+  $('pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnLogin').click(); });
+  if (!M.apiReady()) { $('loginErr').textContent = 'API_URL di config.js belum diisi.'; return; }
+  var saved = M.load('monfre_pin'); if (saved) login(saved, true);
+})();
+</script>
+</body>
+</html>

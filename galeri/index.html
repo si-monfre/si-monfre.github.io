@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galeri Monfre Studio</title>
+<meta name="theme-color" content="#FAF8F5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="monfre.js"></script>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#FAF8F5;color:#1C1A17;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+header{padding:18px 20px 14px;text-align:center;border-bottom:1px solid #E7E1D9}
+.brand{font-size:13px;font-weight:700;letter-spacing:4px}
+.web{font-size:11px;color:#6B6259;letter-spacing:1px;margin-top:3px}
+.hero{padding:20px 20px 12px;text-align:center}
+.kicker{font-size:11px;color:#6B6259;letter-spacing:2px}
+h1{margin:6px 0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px;line-height:1.1}
+.meta{font-size:13px;color:#6B6259}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#fff;border:1px solid #E7E1D9;border-radius:999px;padding:7px 14px;font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:#C0392B;animation:k 1.6s infinite}
+.live.off .dot{background:#8A8078;animation:none}
+@keyframes k{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.seg{display:flex;gap:8px;max-width:420px;margin:0 auto;padding:0 20px 14px}
+.seg button{flex:1;height:44px;border-radius:10px;border:1px solid #D6CEC4;background:#fff;color:#1C1A17;font:500 13px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:#1C1A17;color:#fff;border-color:#1C1A17;font-weight:600}
+.grid{columns:2;column-gap:8px;padding:0 12px 24px;max-width:1100px;margin:0 auto}
+@media(min-width:700px){.grid{columns:3}}@media(min-width:1000px){.grid{columns:4}}
+.item{break-inside:avoid;margin:0 0 8px;position:relative;border-radius:8px;overflow:hidden;background:#E7E1D9;display:block;width:100%;padding:0;border:0;cursor:pointer;min-height:120px}
+.item img{display:block;width:100%;height:auto}
+.item img.fr{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none}
+body.framed .item img.fr[src]{display:block}
+.item .tm{position:absolute;left:8px;bottom:7px;font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.item .baru{position:absolute;top:8px;left:8px;background:#C0392B;color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:4px}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#1C1A17;color:#fff;border:0;border-radius:999px;padding:11px 18px;font:600 13px Inter,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);display:none;z-index:5;min-height:44px}
+.chip{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;color:#1C1A17;border:1px solid #D6CEC4;border-radius:999px;padding:10px 16px;font:600 13px Inter,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:4;min-height:44px;cursor:pointer}
+.msg{text-align:center;color:#6B6259;padding:60px 24px;font-size:14px;line-height:1.6}
+footer{text-align:center;font-size:11px;color:#6B6259;padding:8px 20px 80px}
+.lb{position:fixed;inset:0;background:#14120F;display:none;flex-direction:column;z-index:10;color:#fff}
+.lb.on{display:flex}
+.lb-top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;flex-shrink:0}
+.lb-top button,.nav{width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.lb-info{font-size:13px;color:#CFC6BB}
+.lb-img{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0;touch-action:pan-y;padding:0 8px}
+.pic{position:relative;display:inline-block;line-height:0}
+.pic img{max-width:calc(100vw - 16px);max-height:calc(100vh - 250px);object-fit:contain}
+.pic img.fr{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;display:none}
+body.framed .pic img.fr[src]{display:block}
+.nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.35);border-radius:50%}
+.prev{left:8px}.next{right:8px}
+.lb-seg{display:flex;justify-content:center;gap:8px;padding:10px 0 0}
+.lb-seg button{height:36px;padding:0 14px;border-radius:999px;border:1px solid #5A524A;background:transparent;color:#CFC6BB;font:500 12px Inter,sans-serif}
+.lb-seg button.on{background:#fff;color:#14120F;border-color:#fff;font-weight:600}
+.lb-bot{padding:12px 20px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;background:#1F1C18;border-radius:18px 18px 0 0;margin-top:10px}
+.lb-row{display:flex;gap:10px}
+.btn{flex:1;height:52px;border-radius:12px;border:1px solid #5A524A;background:transparent;color:#fff;font:600 14px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer}
+.btn.gold{background:#C9A27E;color:#14120F;border-color:#C9A27E;font-weight:700}
+.btn:disabled{opacity:.55}
+.note{text-align:center;font-size:12px;color:#CFC6BB}
+.sheet{position:fixed;inset:0;background:rgba(20,18,15,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.on{display:flex}
+.panel{background:#FAF8F5;color:#1C1A17;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;max-height:92vh;overflow:auto}
+.panel h2{margin:0;font-size:17px}
+.panel label.l{font-size:13px;font-weight:600}
+.panel input[type=text]{height:48px;border-radius:10px;border:1px solid #D6CEC4;padding:0 14px;font:400 15px Inter,sans-serif;width:100%;background:#fff;color:#1C1A17}
+.sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.size{border:1px solid #D6CEC4;background:#fff;border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:inherit;color:inherit}
+.size.on{border:2px solid #1C1A17}
+.size b{font-size:14px}.size span{font-size:11px;color:#6B6259}
+.strip{display:flex;gap:6px;justify-content:center}
+.strip img{width:70px;height:56px;object-fit:cover;border-radius:4px;background:#E7E1D9}
+.info{background:#F1EAE1;border-radius:12px;padding:12px 14px;font-size:12px;color:#4A3A2C;line-height:1.5}
+.err{color:#A33A2A;font-size:13px;min-height:16px}
+.pri{height:54px;border-radius:12px;border:0;background:#1C1A17;color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
+.pri:disabled{opacity:.5}
+.sec{height:46px;border-radius:12px;border:1px solid #D6CEC4;background:#fff;color:#1C1A17;font:600 14px Inter,sans-serif;cursor:pointer}
+.pr{display:flex;gap:10px;align-items:center;border:1px solid #E7E1D9;background:#fff;border-radius:12px;padding:10px}
+.pr img{width:52px;height:52px;object-fit:cover;border-radius:6px;background:#E7E1D9}
+.pr .st{font-size:12px;font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="brand">MONFRÉ</div><div class="web">www.monfrestudio.com</div></header>
+
+<section class="hero">
+  <div class="kicker">THE WEDDING OF</div>
+  <h1 id="nama">Memuat galeri...</h1>
+  <div class="meta" id="meta"></div>
+  <div class="live off" id="live" hidden><span class="dot"></span><b id="liveTxt">LIVE</b><span id="info"></span></div>
+</section>
+<div class="seg" id="seg" hidden>
+  <button type="button" id="segOn" class="on">Dengan frame</button>
+  <button type="button" id="segOff">Tanpa frame</button>
+</div>
+
+<button class="toast" id="toast" type="button"></button>
+<main class="grid" id="grid"></main>
+<div class="msg" id="msg" hidden></div>
+<footer>Foto terbaru selalu di paling atas · diperbarui otomatis</footer>
+<button class="chip" id="chip" type="button" hidden></button>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto">
+  <div class="lb-top">
+    <button type="button" id="lbClose" aria-label="Tutup">&#10005;</button>
+    <div class="lb-info" id="lbInfo"></div>
+    <span style="width:44px"></span>
+  </div>
+  <div class="lb-img" id="lbArea">
+    <div class="pic"><img id="lbImg" alt="Foto"><img id="lbFr" class="fr" alt=""></div>
+    <button class="nav prev" type="button" id="lbPrev" aria-label="Foto sebelumnya">&#8249;</button>
+    <button class="nav next" type="button" id="lbNext" aria-label="Foto berikutnya">&#8250;</button>
+  </div>
+  <div class="lb-seg" id="lbSeg" hidden>
+    <button type="button" id="lbSegOn" class="on">Dengan frame</button>
+    <button type="button" id="lbSegOff">Tanpa frame</button>
+  </div>
+  <div class="lb-bot">
+    <div class="lb-row">
+      <button type="button" class="btn" id="lbDl">&#8595; Download</button>
+      <button type="button" class="btn gold" id="lbPrint" hidden>Minta Cetak</button>
+    </div>
+    <div class="note" id="lbNote"></div>
+  </div>
+</div>
+
+<div class="sheet" id="sheetReq" role="dialog" aria-modal="true" aria-labelledby="reqTitle">
+  <div class="panel">
+    <h2 id="reqTitle">Minta Cetak</h2>
+    <div>
+      <label class="l" for="reqNama">Nama kamu</label>
+      <input id="reqNama" type="text" maxlength="40" placeholder="Contoh: Bu Rina (meja 7)">
+      <div style="font-size:11px;color:#6B6259;margin-top:4px">Dipakai operator untuk memanggil saat foto selesai dicetak</div>
+    </div>
+    <div>
+      <div class="l" style="font-size:13px;font-weight:600;margin-bottom:8px">Ukuran cetak</div>
+      <div class="sizes">
+        <button type="button" class="size on" id="sz4R"><b>4R</b><span>10 x 15 cm</span></button>
+        <button type="button" class="size" id="szStrip"><b>Strip</b><span>2 x 6 inci, 3 foto</span></button>
+      </div>
+    </div>
+    <div id="stripBox" hidden>
+      <div style="font-size:12px;color:#6B6259;margin-bottom:6px;text-align:center">Strip berisi foto ini dan 2 foto sebelumnya</div>
+      <div class="strip" id="stripPrev"></div>
+    </div>
+    <label id="frameOpt" style="display:flex;gap:8px;align-items:center;font-size:14px" hidden><input type="checkbox" id="reqFrame" checked> Cetak dengan frame</label>
+    <div class="info" id="reqInfo">Permintaan akan dicek operator dulu.</div>
+    <div class="err" id="reqErr"></div>
+    <button type="button" class="pri" id="reqSend">Kirim Permintaan Cetak</button>
+    <button type="button" class="sec" id="reqCancel">Batal</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheetMine" role="dialog" aria-modal="true" aria-labelledby="mineTitle">
+  <div class="panel">
+    <h2 id="mineTitle">Cetakan saya</h2>
+    <div id="mineInfo" class="info"></div>
+    <div id="mineList" style="display:flex;flex-direction:column;gap:8px"></div>
+    <button type="button" class="sec" id="mineClose">Tutup</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var M = window.Monfre, C = M.C;
+  var slug = new URLSearchParams(location.search).get('p');
+  var $ = function (id) { return document.getElementById(id); };
+  var grid = $('grid'), msg = $('msg'), toast = $('toast');
+  var photos = [], known = {}, pendingNew = 0, timer = null, lbIndex = -1, loadedOnce = false;
+  var proj = null, frames = null, frameVer = null, frameOn = true, ukuran = '4R', mine = null, mineTimer = null;
+  var dev = M.load('monfre_dev');
+  if (!dev) { dev = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); M.store('monfre_dev', dev); }
+
+  function show(text) { msg.textContent = text; msg.hidden = false; }
+
+  function setFrameOn(on) {
+    frameOn = on;
+    document.body.classList.toggle('framed', on && !!frames);
+    [['segOn', 'segOff'], ['lbSegOn', 'lbSegOff']].forEach(function (p) {
+      $(p[0]).classList.toggle('on', on); $(p[1]).classList.toggle('on', !on);
+    });
+  }
+  $('segOn').onclick = $('lbSegOn').onclick = function () { setFrameOn(true); };
+  $('segOff').onclick = $('lbSegOff').onclick = function () { setFrameOn(false); };
+
+  function applyFrame(card) {
+    if (!frames) return;
+    var im = card.querySelector('img'), fr = card.querySelector('img.fr');
+    if (!im.naturalWidth) return;
+    var src = M.isLandscape(im) ? frames.kecil.L : frames.kecil.P;
+    if (src) fr.src = src; else fr.removeAttribute('src');
+  }
+
+  function card(p, isNew) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'item'; b.dataset.id = p.id;
+    b.setAttribute('aria-label', 'Buka foto ' + M.jam(p.t));
+    var im = new Image(); im.loading = 'lazy'; im.decoding = 'async'; im.alt = 'Foto';
+    im.onload = function () { applyFrame(b); };
+    M.setImg(im, p.id, 600);
+    var fr = new Image(); fr.className = 'fr'; fr.alt = '';
+    b.appendChild(im); b.appendChild(fr);
+    var tm = document.createElement('span'); tm.className = 'tm'; tm.textContent = M.jam(p.t); b.appendChild(tm);
+    if (isNew) { var n = document.createElement('span'); n.className = 'baru'; n.textContent = 'BARU'; b.appendChild(n);
+      setTimeout(function () { n.remove(); }, 60000); }
+    b.onclick = function () { openLb(photos.findIndex(function (x) { return x.id === p.id; })); };
+    return b;
+  }
+
+  function ensureFrames(pj) {
+    if (!pj.punyaFrame) { frames = null; frameVer = null; $('seg').hidden = true; $('lbSeg').hidden = true; setFrameOn(frameOn); return; }
+    if (frameVer === pj.frameVer) return;
+    frameVer = pj.frameVer;
+    M.loadFrames(slug, pj.frameVer).then(function (f) {
+      frames = (f.L || f.P) ? f : null;
+      $('seg').hidden = !frames; $('lbSeg').hidden = !frames;
+      setFrameOn(frameOn);
+      Array.prototype.forEach.call(grid.children, applyFrame);
+      if (lbIndex >= 0) openLb(lbIndex);
+    });
+  }
+
+  function render(data) {
+    proj = data.project;
+    $('nama').textContent = proj.nama;
+    document.title = proj.nama + ' · Monfre Studio';
+    $('meta').textContent = [proj.tanggal, proj.lokasi].filter(Boolean).join(' · ');
+    var live = $('live'); live.hidden = false; live.classList.toggle('off', !proj.live);
+    $('liveTxt').textContent = proj.live ? 'LIVE' : 'GALERI';
+    $('info').textContent = data.total + ' foto' + (data.photos[0] ? ' · terbaru ' + M.jam(data.photos[0].t) : '');
+    ensureFrames(proj);
+    $('lbPrint').hidden = !proj.cetakAktif;
+
+    var baru = data.photos.filter(function (p) { return !known[p.id]; });
+    if (!loadedOnce) {
+      data.photos.forEach(function (p) { known[p.id] = 1; grid.appendChild(card(p, false)); });
+      loadedOnce = true;
+    } else if (baru.length) {
+      for (var i = baru.length - 1; i >= 0; i--) { known[baru[i].id] = 1; grid.insertBefore(card(baru[i], true), grid.firstChild); }
+      if (window.scrollY > 300) { pendingNew += baru.length; toast.textContent = '↑ ' + pendingNew + ' foto baru'; toast.style.display = 'block'; }
+    }
+    photos = data.photos;
+    if (!photos.length) show('Belum ada foto. Foto akan muncul di sini otomatis selama acara berlangsung.'); else msg.hidden = true;
+  }
+
+  function load() {
+    M.get({ action: 'photos', slug: slug }).then(function (d) {
+      if (!d.ok) { if (!loadedOnce) { $('nama').textContent = 'Galeri tidak ditemukan'; show('Pastikan kamu scan QR code yang benar dari Monfre Studio.'); } return; }
+      render(d);
+    }).catch(function () { if (!loadedOnce) show('Koneksi bermasalah. Halaman akan mencoba lagi otomatis.'); });
+  }
+  function loop() { clearTimeout(timer); if (!document.hidden) load(); timer = setTimeout(loop, C.INTERVAL_REFRESH || 8000); }
+
+  toast.onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); pendingNew = 0; toast.style.display = 'none'; };
+  window.addEventListener('scroll', function () { if (window.scrollY < 150 && pendingNew) { pendingNew = 0; toast.style.display = 'none'; } }, { passive: true });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { loop(); refreshMine(); } });
+
+  /* ---------- Lightbox ---------- */
+  var lb = $('lb'), lbImg = $('lbImg'), lbFr = $('lbFr');
+  function openLb(i) {
+    if (i < 0 || i >= photos.length) return;
+    lbIndex = i; var p = photos[i];
+    lbFr.removeAttribute('src');
+    lbImg.onload = function () {
+      if (!frames) return;
+      var f = M.frameFor(frames, lbImg);
+      if (f) lbFr.src = f.src; else lbFr.removeAttribute('src');
+    };
+    M.setImg(lbImg, p.id, 1600);
+    $('lbInfo').textContent = 'Foto ' + (photos.length - i) + ' dari ' + photos.length + ' · ' + M.jam(p.t);
+    $('lbNote').textContent = '';
+    lb.classList.add('on'); document.body.style.overflow = 'hidden';
+  }
+  function closeLb() { lb.classList.remove('on'); document.body.style.overflow = ''; lbIndex = -1; }
+  $('lbClose').onclick = closeLb;
+  $('lbPrev').onclick = function () { openLb(lbIndex - 1); };
+  $('lbNext').onclick = function () { openLb(lbIndex + 1); };
+  var sx = null, area = $('lbArea');
+  area.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  area.addEventListener('touchend', function (e) {
+    if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) openLb(lbIndex + (dx < 0 ? 1 : -1));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') openLb(lbIndex - 1);
+    if (e.key === 'ArrowRight') openLb(lbIndex + 1);
+  });
+
+  $('lbDl').onclick = function () {
+    var p = photos[lbIndex]; if (!p) return;
+    var useFrame = frameOn && frames && lbFr.getAttribute('src');
+    if (!useFrame) { window.open(M.dl(p.id), '_blank'); return; }
+    var b = $('lbDl'); b.disabled = true; b.textContent = 'Menyiapkan...';
+    M.loadPhoto(slug, p.id).then(function (im) {
+      return M.downloadCanvas(M.composeFramed(im, M.frameFor(frames, im)), 'Monfre-' + p.n.replace(/\.[^.]+$/, '') + '-frame.jpg');
+    }).catch(function () { $('lbNote').textContent = 'Gagal menyiapkan foto. Coba lagi.'; })
+      .then(function () { b.disabled = false; b.innerHTML = '&#8595; Download'; });
+  };
+
+  /* ---------- Minta cetak ---------- */
+  function setUkuran(u) {
+    ukuran = u;
+    $('sz4R').classList.toggle('on', u === '4R'); $('szStrip').classList.toggle('on', u === 'strip');
+    $('stripBox').hidden = u !== 'strip';
+    $('frameOpt').hidden = !(u === '4R' && frames && lbFr.getAttribute('src'));
+  }
+  $('sz4R').onclick = function () { setUkuran('4R'); };
+  $('szStrip').onclick = function () { setUkuran('strip'); };
+
+  function stripIds() {
+    var ids = [];
+    for (var k = 0; k < 3; k++) { var q = photos[Math.min(lbIndex + k, photos.length - 1)]; if (q) ids.push(q.id); }
+    return ids;
+  }
+
+  function sisaTxt() {
+    if (!mine) return 'Permintaan akan dicek operator dulu.';
+    var b = mine.batas;
+    return (b > 0 ? 'Sisa kuota kamu: ' + Math.max(0, b - mine.terpakai) + ' dari ' + b + ' lembar. ' : '') + 'Permintaan akan dicek operator dulu.';
+  }
+
+  $('lbPrint').onclick = function () {
+    if (lbIndex < 0) return;
+    $('reqNama').value = M.load('monfre_nama') || '';
+    $('reqErr').textContent = '';
+    $('reqInfo').textContent = sisaTxt();
+    var sp = $('stripPrev'); sp.innerHTML = '';
+    stripIds().forEach(function (id) { var im = new Image(); im.alt = ''; M.setImg(im, id, 200); sp.appendChild(im); });
+    setUkuran('4R');
+    $('sheetReq').classList.add('on');
+    refreshMine();
+  };
+  $('reqCancel').onclick = function () { $('sheetReq').classList.remove('on'); };
+  $('reqSend').onclick = function () {
+    var nama = $('reqNama').value.trim();
+    if (!nama) { $('reqErr').textContent = 'Isi nama kamu dulu.'; $('reqNama').focus(); return; }
+    var p = photos[lbIndex]; if (!p) return;
+    M.store('monfre_nama', nama);
+    var b = $('reqSend'); b.disabled = true; b.textContent = 'Mengirim...'; $('reqErr').textContent = '';
+    M.post({ action: 'requestPrint', slug: slug, dev: dev, nama: nama, ukuran: ukuran,
+      fileIds: ukuran === 'strip' ? stripIds() : [p.id],
+      pakaiFrame: ukuran === '4R' && !$('frameOpt').hidden && $('reqFrame').checked })
+      .then(function (r) {
+        if (!r.ok) { $('reqErr').textContent = r.error || 'Gagal mengirim.'; return; }
+        mine = r; drawMine();
+        $('sheetReq').classList.remove('on');
+        $('lbNote').textContent = 'Permintaan cetak terkirim. Cek status di "Cetakan saya".';
+      })
+      .catch(function () { $('reqErr').textContent = 'Koneksi bermasalah, coba lagi.'; })
+      .then(function () { b.disabled = false; b.textContent = 'Kirim Permintaan Cetak'; });
+  };
+  $('reqNama').addEventListener('input', function () { $('reqErr').textContent = ''; });
+
+  var LABEL = { menunggu: 'Menunggu persetujuan', disetujui: 'Disetujui, sedang dicetak', dicetak: 'Sudah dicetak, ambil di meja Monfre', ditolak: 'Tidak bisa dicetak' };
+  var WARNA = { menunggu: '#9A5B12', disetujui: '#2F6B3F', dicetak: '#2F6B3F', ditolak: '#A33A2A' };
+
+  function drawMine() {
+    var chip = $('chip');
+    if (!mine || !mine.prints.length) { chip.hidden = true; return; }
+    var aktif = mine.prints.filter(function (x) { return x.status === 'menunggu' || x.status === 'disetujui'; }).length;
+    var jadi = mine.prints.filter(function (x) { return x.status === 'dicetak'; }).length;
+    chip.hidden = false;
+    chip.textContent = 'Cetakan saya: ' + (aktif ? aktif + ' diproses' : '') + (aktif && jadi ? ' · ' : '') + (jadi ? jadi + ' selesai' : '') + (!aktif && !jadi ? 'lihat' : '');
+    $('mineInfo').textContent = mine.batas > 0 ? 'Kuota kamu: ' + mine.terpakai + ' dari ' + mine.batas + ' lembar terpakai.' : 'Tidak ada batas cetak di acara ini.';
+    var list = $('mineList'); list.innerHTML = '';
+    mine.prints.forEach(function (x) {
+      var d = document.createElement('div'); d.className = 'pr';
+      var im = new Image(); im.alt = ''; M.setImg(im, x.fileIds[0], 200);
+      var t = document.createElement('div');
+      var a = document.createElement('div'); a.style.fontSize = '14px'; a.style.fontWeight = '600';
+      a.textContent = (x.ukuran === 'strip' ? 'Strip 2x6' : '4R') + ' · ' + M.jam(x.waktu);
+      var s = document.createElement('div'); s.className = 'st'; s.style.color = WARNA[x.status] || '#1C1A17'; s.textContent = LABEL[x.status] || x.status;
+      t.appendChild(a); t.appendChild(s); d.appendChild(im); d.appendChild(t); list.appendChild(d);
+    });
+    clearTimeout(mineTimer);
+    if (aktif) mineTimer = setTimeout(refreshMine, 15000);
+  }
+  function refreshMine() {
+    if (!slug || !M.apiReady()) return;
+    M.get({ action: 'myPrints', slug: slug, dev: dev }).then(function (r) { if (r.ok) { mine = r; drawMine(); if ($('sheetReq').classList.contains('on')) $('reqInfo').textContent = sisaTxt(); } });
+  }
+  $('chip').onclick = function () { $('sheetMine').classList.add('on'); refreshMine(); };
+  $('mineClose').onclick = function () { $('sheetMine').classList.remove('on'); };
+
+  if (!slug) { $('nama').textContent = 'Galeri Monfre Studio'; show('Scan QR code dari Monfre Studio untuk membuka galeri acara.'); return; }
+  if (!M.apiReady()) { show('API_URL di config.js belum diisi.'); return; }
+  loop();
+  refreshMine();
+})();
+</script>
+</body>
+</html>
